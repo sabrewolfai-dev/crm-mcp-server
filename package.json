@@ -1,0 +1,60 @@
+{
+  "name": "mcp-server-integrations",
+  "version": "1.0.0",
+  "description": "Minimalistic MCP Server with Supabase, Cal.com, Gmail, and Twilio integrations",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "lint": "echo 'Linting not configured yet'",
+    "setup": "node -e \"console.log('Run setup.sh (Linux/Mac) or setup.bat (Windows) to configure the project')\"",
+    "docker:build": "docker build -t mcp-server .",
+    "docker:run": "docker run -p 3000:3000 --env-file .env mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "server",
+    "supabase",
+    "cal.com",
+    "gmail",
+    "twilio",
+    "api"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.2",
+    "@supabase/supabase-js": "^2.38.4",
+    "googleapis": "^128.0.0",
+    "twilio": "^4.19.0",
+    "node-cron": "^3.0.3",
+    "express-rate-limit": "^7.1.5",
+    "joi": "^17.11.0",
+    "winston": "^3.11.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ],
+    "coverageDirectory": "coverage",
+    "coverageReporters": ["text", "lcov", "html"]
+  }
+}
